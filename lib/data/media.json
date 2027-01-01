@@ -1,0 +1,142 @@
+[
+  {
+    "id": "yt-gsoc-official",
+    "type": "video",
+    "title": "How to Apply for Google Summer of Code",
+    "creator": "Google Open Source",
+    "duration": "12 min",
+    "topic": "Application strategy",
+    "description": "Official walkthrough of choosing an organization, engaging with mentors early, and structuring a clear GSoC proposal.",
+    "url": "https://www.youtube.com/results?search_query=Google+Summer+of+Code+How+to+Apply+Google+Open+Source"
+  },
+  {
+    "id": "yt-first-pr",
+    "type": "video",
+    "title": "How to Make Your First Open Source Pull Request",
+    "creator": "freeCodeCamp",
+    "duration": "18 min",
+    "topic": "Git & GitHub",
+    "description": "Practical step-by-step guide to forking a repo, creating a clean feature branch, and responding to maintainer reviews.",
+    "url": "https://www.youtube.com/results?search_query=freeCodeCamp+first+open+source+pull+request"
+  },
+  {
+    "id": "yt-gsoc-proposal-tips",
+    "type": "video",
+    "title": "Writing a Winning GSoC Proposal (With Real Examples)",
+    "creator": "Kunal Kushwaha",
+    "duration": "24 min",
+    "topic": "Proposal writing",
+    "description": "Breaks down accepted GSoC proposals, realistic weekly milestones, and how to prove technical readiness before submitting.",
+    "url": "https://www.youtube.com/results?search_query=Kunal+Kushwaha+GSoC+proposal"
+  },
+  {
+    "id": "yt-read-large-codebase",
+    "type": "video",
+    "title": "How to Read and Navigate a Large Open Source Codebase",
+    "creator": "Fireship / OSS Guides",
+    "duration": "14 min",
+    "topic": "Codebase navigation",
+    "description": "Techniques for tracing entry points, running test suites locally, and finding good-first-issue entry points without getting overwhelmed.",
+    "url": "https://www.youtube.com/results?search_query=how+to+read+large+open+source+codebase"
+  },
+  {
+    "id": "yt-git-rebase",
+    "type": "video",
+    "title": "Git Rebase, Squash, and Syncing Upstream Forks",
+    "creator": "The Primeagen / Git Guides",
+    "duration": "16 min",
+    "topic": "Git mastery",
+    "description": "Clean commit history habits that GSoC maintainers expect during code review.",
+    "url": "https://www.youtube.com/results?search_query=git+rebase+sync+upstream+fork+open+source"
+  },
+  {
+    "id": "yt-mentor-perspective",
+    "type": "video",
+    "title": "What GSoC Mentors Actually Look For in Applicants",
+    "creator": "CNCF / Linux Foundation",
+    "duration": "22 min",
+    "topic": "Mentor expectations",
+    "description": "Maintainers discuss communication etiquette, quality of starter PRs, and common proposal red flags.",
+    "url": "https://www.youtube.com/results?search_query=what+GSoC+mentors+look+for+open+source"
+  },
+  {
+    "id": "yt-testing-prs",
+    "type": "video",
+    "title": "Writing Unit Tests Before Opening Your Pull Request",
+    "creator": "TechWorld with Nana",
+    "duration": "15 min",
+    "topic": "Code quality",
+    "description": "Why tests get your PR merged faster and how to mirror existing test patterns in unfamiliar repositories.",
+    "url": "https://www.youtube.com/results?search_query=writing+unit+tests+open+source+pull+request"
+  },
+  {
+    "id": "pod-changelog-oss",
+    "type": "podcast",
+    "title": "Getting Started in Open Source Without Burnout",
+    "creator": "The Changelog",
+    "duration": "42 min",
+    "topic": "Open-source culture",
+    "description": "Maintainers share how new contributors can build trust through small, consistent documentation and bug-fix PRs.",
+    "url": "https://changelog.com/podcast"
+  },
+  {
+    "id": "pod-talk-python-gsoc",
+    "type": "podcast",
+    "title": "Contributing to Python Open Source Ecosystems",
+    "creator": "Talk Python To Me",
+    "duration": "48 min",
+    "topic": "Python & Science",
+    "description": "Deep dive into how Django, SymPy, and PyData projects onboard student contributors each summer.",
+    "url": "https://talkpython.fm/"
+  },
+  {
+    "id": "pod-se-daily-cncf",
+    "type": "podcast",
+    "title": "Inside Cloud Native Open Source Mentorship",
+    "creator": "Software Engineering Daily",
+    "duration": "38 min",
+    "topic": "Cloud & DevOps",
+    "description": "How CNCF and Prometheus communities structure mentorships, design docs, and contributor ladders.",
+    "url": "https://softwareengineeringdaily.com/"
+  },
+  {
+    "id": "pod-devtools-fm",
+    "type": "podcast",
+    "title": "Building Developer Tools in the Open",
+    "creator": "devtools.fm",
+    "duration": "45 min",
+    "topic": "Developer Tools",
+    "description": "Conversations with toolmakers on RFCs, technical proposals, and shipping features with community feedback.",
+    "url": "https://www.devtools.fm/"
+  },
+  {
+    "id": "pod-oxide-friends",
+    "type": "podcast",
+    "title": "Systems Programming & Compiler Communities",
+    "creator": "Oxide and Friends",
+    "duration": "50 min",
+    "topic": "Systems & Compilers",
+    "description": "Candid discussions on debugging, systems architecture, and collaborating on complex C/Rust/C++ codebases.",
+    "url": "https://oxide-and-friends.transistor.fm/"
+  },
+  {
+    "id": "pod-syntax-web",
+    "type": "podcast",
+    "title": "Modern TypeScript & Web Testing Workflows",
+    "creator": "Syntax.fm",
+    "duration": "36 min",
+    "topic": "Web Development",
+    "description": "Practical tips for TypeScript tooling, CI checks, and writing maintainable pull requests.",
+    "url": "https://syntax.fm/"
+  },
+  {
+    "id": "pod-maintainers-anon",
+    "type": "podcast",
+    "title": "How Maintainers Review Proposals & PRs",
+    "creator": "Maintainers Anonymous",
+    "duration": "34 min",
+    "topic": "Code review",
+    "description": "Behind-the-scenes look at how open-source maintainers triage issues and evaluate contributor proposals.",
+    "url": "https://maintainersanonymous.com/"
+  }
+]

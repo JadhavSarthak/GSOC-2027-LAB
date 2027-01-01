@@ -1,0 +1,74 @@
+[
+  {
+    "id": "gsoc-student-guide",
+    "title": "Google Summer of Code Student Guide",
+    "description": "Official handbook covering eligibility, choosing an organization, writing proposals, and working with mentors.",
+    "category": "Official guides",
+    "url": "https://google.github.io/gsocguides/student/",
+    "source": "Google Open Source"
+  },
+  {
+    "id": "gsoc-timeline",
+    "title": "GSoC Official Program Timeline",
+    "description": "Key dates for organization announcements, contributor application window, and coding periods.",
+    "category": "Official guides",
+    "url": "https://developers.google.com/open-source/gsoc/timeline",
+    "source": "Google Developers"
+  },
+  {
+    "id": "git-branching",
+    "title": "Learn Git Branching (Interactive)",
+    "description": "Visual sandbox for mastering branches, rebasing, cherry-picking, and resolving merge conflicts.",
+    "category": "Git & GitHub",
+    "url": "https://learngitbranching.js.org/",
+    "source": "LearnGitBranching"
+  },
+  {
+    "id": "github-pr-flow",
+    "title": "Fork & Pull Request Workflow",
+    "description": "Step-by-step guide to keeping your fork synced with upstream and structuring clean commits.",
+    "category": "Git & GitHub",
+    "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests",
+    "source": "GitHub Docs"
+  },
+  {
+    "id": "how-to-contribute",
+    "title": "How to Contribute to Open Source",
+    "description": "Practical etiquette for reading issue threads, claiming tasks respectfully, and responding to code reviews.",
+    "category": "Open-source etiquette",
+    "url": "https://opensource.guide/how-to-contribute/",
+    "source": "Open Source Guides"
+  },
+  {
+    "id": "proposal-elements",
+    "title": "Writing a Strong GSoC Proposal",
+    "description": "Breakdown of deliverables, realistic weekly timelines, and technical proof-of-concept expectations.",
+    "category": "Proposal writing",
+    "url": "https://google.github.io/gsocguides/student/writing-a-proposal",
+    "source": "Google Open Source"
+  },
+  {
+    "id": "smart-questions",
+    "title": "Asking Good Technical Questions",
+    "description": "How to share minimal reproductions, error logs, and what you already tried when messaging mentors.",
+    "category": "Community communication",
+    "url": "https://stackoverflow.com/help/how-to-ask",
+    "source": "Stack Overflow"
+  },
+  {
+    "id": "gsoc-archive",
+    "title": "GSoC Past Accepted Projects Archive",
+    "description": "Browse historical project abstracts and participating organizations to calibrate scope.",
+    "category": "Past projects",
+    "url": "https://summerofcode.withgoogle.com/archive",
+    "source": "Google Summer of Code"
+  },
+  {
+    "id": "good-first-issues",
+    "title": "Good First Issue Directory",
+    "description": "Curated beginner-friendly issues filtered by language across active open-source repositories.",
+    "category": "Beginner issues",
+    "url": "https://goodfirstissue.dev/",
+    "source": "Good First Issue"
+  }
+]
