@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { Card, Button, Badge } from "@/components/ui/Primitives";
+import { PastProposalsSection } from "@/components/shared/PastProposalsSection";
+import type { PastProposalExample } from "@/lib/data/pastProposals";
 import { usePrepHubStore } from "@/lib/store";
 import { exportProposalMarkdown } from "@/lib/proposal";
 import { useToast } from "@/components/shared/ThemeProvider";
@@ -272,6 +274,16 @@ export default function ProposalPage() {
             </Card>
           </div>
         </div>
+
+        {/* Past Accepted Proposals Demo Section at bottom */}
+        <PastProposalsSection
+          onLoadTemplate={(example: PastProposalExample) => {
+            Object.entries(example.sampleSections).forEach(([secId, text]) => {
+              updateProposalSection(secId, text);
+            });
+            showToast(`Loaded "${example.organization}" demo outline into editor.`, "success");
+          }}
+        />
       </motion.div>
     </AppShell>
   );

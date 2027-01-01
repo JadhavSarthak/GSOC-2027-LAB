@@ -6,6 +6,7 @@ import { ExternalLink, Search, X, Youtube, Headphones } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { Card, Badge } from "@/components/ui/Primitives";
 import { DailyMediaSpotlight } from "@/components/shared/DailyMediaSpotlight";
+import { PastProposalsSection } from "@/components/shared/PastProposalsSection";
 import resourcesData from "@/lib/data/resources.json";
 import { getAllMedia } from "@/lib/media";
 import type { ResourceCategory, ResourceItem } from "@/types";
@@ -218,6 +219,9 @@ export default function ResourcesPage() {
             ))}
           </div>
         )}
+
+        {/* Past Accepted Proposals Demo Section at bottom */}
+        <PastProposalsSection />
       </motion.div>
     </AppShell>
   );
