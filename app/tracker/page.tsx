@@ -12,12 +12,15 @@ import {
 } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { Card, Button, Badge } from "@/components/ui/Primitives";
+import { TrackerActivityCalendar } from "@/components/tracker/TrackerActivityCalendar";
 import { usePrepHubStore } from "@/lib/store";
 import { useToast } from "@/components/shared/ThemeProvider";
-import organizationsData from "@/lib/data/organizations.json";
-import type { ContributionStatus, ContributionType, Organization } from "@/types";
-
-const ORGANIZATIONS = organizationsData as Organization[];
+import { fetchOrganizationsWithCache, getCachedOrganizations } from "@/lib/orgCache";
+import type {
+  ContributionStatus,
+  ContributionType,
+  Organization,
+} from "@/types";
 
 const TYPE_LABELS: Record<ContributionType, string> = {
   issue: "Issue commented on",
@@ -37,17 +40,28 @@ export default function TrackerPage() {
   } = usePrepHubStore();
   const { showToast } = useToast();
 
+  const [orgs, setOrgs] = useState<Organization[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [filterOrg, setFilterOrg] = useState<string>("all");
   const [filterStatus, setFilterStatus] = useState<ContributionStatus | "all">("all");
 
   // Modal form state
-  const [orgId, setOrgId] = useState(ORGANIZATIONS[0].id);
+  const [orgId, setOrgId] = useState("zulip");
   const [type, setType] = useState<ContributionType>("pull-request");
   const [title, setTitle] = useState("");
   const [url, setUrl] = useState("");
-  const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [date, setDate] = useState("2027-01-02");
   const [status, setStatus] = useState<ContributionStatus>("completed");
+
+  useEffect(() => {
+    const cached = getCachedOrganizations();
+    if (cached && cached.length > 0) {
+      setOrgs(cached);
+    }
+    fetchOrganizationsWithCache()
+      .then((data) => setOrgs(data))
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -90,11 +104,16 @@ export default function TrackerPage() {
     setTitle("");
     setUrl("");
     setIsModalOpen(false);
-    showToast("Contribution logged and Readiness Score updated.", "success");
+    showToast("Contribution logged and calendar updated.", "success");
+  };
+
+  const handleCalendarDateClick = (ymd: string) => {
+    setDate(ymd);
+    setIsModalOpen(true);
   };
 
   const getOrgName = (id: string) =>
-    ORGANIZATIONS.find((o) => o.id === id)?.name ?? id;
+    orgs.find((o) => o.id === id)?.name ?? id;
 
   return (
     <AppShell>
@@ -107,8 +126,9 @@ export default function TrackerPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl sm:text-[28px] font-bold">Contribution tracker</h1>
-            <p className="text-sm text-[var(--muted)] mt-1">
-              Log issues, pull requests, documentation fixes, and mentor conversations.
+            <p className="text-sm text-[var(--text-muted)] mt-1">
+              Log issues, pull requests, and commits — dates light up red on your GSoC 2027
+              activity calendar.
             </p>
           </div>
           <Button onClick={() => setIsModalOpen(true)}>
@@ -120,7 +140,7 @@ export default function TrackerPage() {
         {/* Summary counts */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <Card className="p-4">
-            <p className="text-xs font-mono text-[var(--muted)] uppercase">Total logged</p>
+            <p className="text-xs font-mono text-[var(--text-muted)] uppercase">Total logged</p>
             <p className="text-2xl font-bold tabular-nums mt-1">{counts.total}</p>
           </Card>
           <Card className="p-4">
@@ -143,16 +163,22 @@ export default function TrackerPage() {
           </Card>
         </div>
 
+        {/* GitHub-Style Activity Calendar through March 2027 */}
+        <TrackerActivityCalendar
+          contributions={contributions}
+          onSelectDate={handleCalendarDateClick}
+        />
+
         {/* Filters */}
         <div className="flex flex-wrap gap-3">
           <select
             value={filterOrg}
             onChange={(e) => setFilterOrg(e.target.value)}
             aria-label="Filter by organization"
-            className="h-10 px-3 rounded-[8px] border border-[var(--line)] bg-[var(--surface)] text-sm"
+            className="h-10 px-3 rounded-[8px] border border-[var(--border-control)] bg-[var(--surface)] text-sm"
           >
             <option value="all">All organizations</option>
-            {ORGANIZATIONS.map((o) => (
+            {orgs.map((o) => (
               <option key={o.id} value={o.id}>
                 {o.name}
               </option>
@@ -165,7 +191,7 @@ export default function TrackerPage() {
               setFilterStatus(e.target.value as ContributionStatus | "all")
             }
             aria-label="Filter by status"
-            className="h-10 px-3 rounded-[8px] border border-[var(--line)] bg-[var(--surface)] text-sm"
+            className="h-10 px-3 rounded-[8px] border border-[var(--border-control)] bg-[var(--surface)] text-sm"
           >
             <option value="all">All statuses</option>
             <option value="completed">Completed</option>
@@ -177,7 +203,7 @@ export default function TrackerPage() {
         {filtered.length === 0 ? (
           <Card className="text-center py-12">
             <p className="text-base font-medium mb-1">No contributions logged yet</p>
-            <p className="text-sm text-[var(--muted)] mb-5">
+            <p className="text-sm text-[var(--text-muted)] mb-5">
               Start by logging a community introduction, issue comment, or documentation fix.
             </p>
             <Button onClick={() => setIsModalOpen(true)}>Add contribution</Button>
@@ -196,61 +222,61 @@ export default function TrackerPage() {
                 }}
               >
                 <Card className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="min-w-0 space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Badge tone="brand">{getOrgName(item.organizationId)}</Badge>
-                    <Badge tone="neutral">{TYPE_LABELS[item.type]}</Badge>
-                    <span className="text-xs font-mono text-[var(--muted)] tabular-nums">
-                      {item.date}
-                    </span>
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Badge tone="brand">{getOrgName(item.organizationId)}</Badge>
+                      <Badge tone="neutral">{TYPE_LABELS[item.type]}</Badge>
+                      <span className="text-xs font-mono text-[var(--text-muted)] tabular-nums">
+                        {item.date}
+                      </span>
+                    </div>
+                    <p className="text-sm font-semibold text-[var(--text)]">{item.title}</p>
                   </div>
-                  <p className="text-sm font-semibold text-[var(--ink)]">{item.title}</p>
-                </div>
 
-                <div className="flex items-center gap-2 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => toggleContributionStatus(item.id)}
-                    className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-[8px] border border-[var(--line)] bg-[var(--bg)] text-xs font-medium cursor-pointer hover:bg-[var(--surface-subtle)]"
-                  >
-                    {item.status === "completed" ? (
-                      <>
-                        <CheckCircle2 className="h-3.5 w-3.5 text-[var(--status-merged)]" />
-                        <span>Completed</span>
-                      </>
-                    ) : (
-                      <>
-                        <Clock className="h-3.5 w-3.5 text-[var(--status-open)]" />
-                        <span>Pending</span>
-                      </>
-                    )}
-                  </button>
-
-                  {item.url && (
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label="Open link"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)]"
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => toggleContributionStatus(item.id)}
+                      className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-[8px] border border-[var(--border-control)] bg-[var(--bg)] text-xs font-medium cursor-pointer hover:bg-[var(--surface-subtle)]"
                     >
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  )}
+                      {item.status === "completed" ? (
+                        <>
+                          <CheckCircle2 className="h-3.5 w-3.5 text-[var(--status-merged)]" />
+                          <span>Completed</span>
+                        </>
+                      ) : (
+                        <>
+                          <Clock className="h-3.5 w-3.5 text-[var(--status-open)]" />
+                          <span>Pending</span>
+                        </>
+                      )}
+                    </button>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      deleteContribution(item.id);
-                      showToast("Contribution removed.", "info");
-                    }}
-                    aria-label="Delete contribution"
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-[var(--line)] text-[var(--muted)] hover:text-[var(--danger)] cursor-pointer"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              </Card>
+                    {item.url && (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label="Open link"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-[var(--border-control)] text-[var(--text-muted)] hover:text-[var(--text)]"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        deleteContribution(item.id);
+                        showToast("Contribution removed.", "info");
+                      }}
+                      aria-label="Delete contribution"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-[var(--border-control)] text-[var(--text-muted)] hover:text-[var(--status-closed)] cursor-pointer"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </Card>
               </motion.div>
             ))}
           </div>
@@ -272,7 +298,7 @@ export default function TrackerPage() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 8 }}
               transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full max-w-[560px] rounded-[16px] border border-[var(--line)] bg-[var(--surface)] p-6 shadow-[var(--shadow-md)]"
+              className="w-full max-w-[560px] rounded-[16px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-md)]"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between mb-5">
@@ -281,7 +307,7 @@ export default function TrackerPage() {
                   type="button"
                   onClick={() => setIsModalOpen(false)}
                   aria-label="Close modal"
-                  className="p-1.5 rounded text-[var(--muted)] hover:text-[var(--ink)]"
+                  className="p-1.5 rounded text-[var(--text-muted)] hover:text-[var(--text)]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -297,13 +323,17 @@ export default function TrackerPage() {
                       id="c-org"
                       value={orgId}
                       onChange={(e) => setOrgId(e.target.value)}
-                      className="w-full h-11 px-3 rounded-[8px] border border-[var(--line)] bg-[var(--bg)] text-sm"
+                      className="w-full h-11 px-3 rounded-[8px] border border-[var(--border-control)] bg-[var(--bg)] text-sm"
                     >
-                      {ORGANIZATIONS.map((o) => (
-                        <option key={o.id} value={o.id}>
-                          {o.name}
-                        </option>
-                      ))}
+                      {orgs.length === 0 ? (
+                        <option value="zulip">Zulip</option>
+                      ) : (
+                        orgs.map((o) => (
+                          <option key={o.id} value={o.id}>
+                            {o.name}
+                          </option>
+                        ))
+                      )}
                     </select>
                   </div>
 
@@ -315,7 +345,7 @@ export default function TrackerPage() {
                       id="c-type"
                       value={type}
                       onChange={(e) => setType(e.target.value as ContributionType)}
-                      className="w-full h-11 px-3 rounded-[8px] border border-[var(--line)] bg-[var(--bg)] text-sm"
+                      className="w-full h-11 px-3 rounded-[8px] border border-[var(--border-control)] bg-[var(--bg)] text-sm"
                     >
                       {(Object.keys(TYPE_LABELS) as ContributionType[]).map((k) => (
                         <option key={k} value={k}>
@@ -337,7 +367,7 @@ export default function TrackerPage() {
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="e.g., Fix pagination bug in user API"
-                    className="w-full h-11 px-3 rounded-[8px] border border-[var(--line)] bg-[var(--bg)] text-sm"
+                    className="w-full h-11 px-3 rounded-[8px] border border-[var(--border-control)] bg-[var(--bg)] text-sm"
                   />
                 </div>
 
@@ -351,7 +381,7 @@ export default function TrackerPage() {
                     value={url}
                     onChange={(e) => setUrl(e.target.value)}
                     placeholder="https://github.com/..."
-                    className="w-full h-11 px-3 rounded-[8px] border border-[var(--line)] bg-[var(--bg)] text-sm font-mono"
+                    className="w-full h-11 px-3 rounded-[8px] border border-[var(--border-control)] bg-[var(--bg)] text-sm font-mono"
                   />
                 </div>
 
@@ -365,7 +395,7 @@ export default function TrackerPage() {
                       type="date"
                       value={date}
                       onChange={(e) => setDate(e.target.value)}
-                      className="w-full h-11 px-3 rounded-[8px] border border-[var(--line)] bg-[var(--bg)] text-sm font-mono"
+                      className="w-full h-11 px-3 rounded-[8px] border border-[var(--border-control)] bg-[var(--bg)] text-sm font-mono"
                     />
                   </div>
                   <div>
@@ -376,7 +406,7 @@ export default function TrackerPage() {
                       id="c-status"
                       value={status}
                       onChange={(e) => setStatus(e.target.value as ContributionStatus)}
-                      className="w-full h-11 px-3 rounded-[8px] border border-[var(--line)] bg-[var(--bg)] text-sm"
+                      className="w-full h-11 px-3 rounded-[8px] border border-[var(--border-control)] bg-[var(--bg)] text-sm"
                     >
                       <option value="completed">Completed</option>
                       <option value="pending">Pending</option>
@@ -384,7 +414,7 @@ export default function TrackerPage() {
                   </div>
                 </div>
 
-                <div className="flex justify-end gap-2 pt-3 border-t border-[var(--line)]">
+                <div className="flex justify-end gap-2 pt-3 border-t border-[var(--border)]">
                   <Button
                     type="button"
                     variant="secondary"
