@@ -163,12 +163,6 @@ export default function TrackerPage() {
           </Card>
         </div>
 
-        {/* GitHub-Style Activity Calendar through March 2027 */}
-        <TrackerActivityCalendar
-          contributions={contributions}
-          onSelectDate={handleCalendarDateClick}
-        />
-
         {/* Filters */}
         <div className="flex flex-wrap gap-3">
           <select
@@ -281,6 +275,12 @@ export default function TrackerPage() {
             ))}
           </div>
         )}
+
+        {/* GitHub-Style Commit Chart at bottom (through March 2027) */}
+        <TrackerActivityCalendar
+          contributions={contributions}
+          onSelectDate={handleCalendarDateClick}
+        />
       </motion.div>
 
       {/* Add Contribution Modal */}
